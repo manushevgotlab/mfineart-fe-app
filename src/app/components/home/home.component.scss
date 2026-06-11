@@ -1,0 +1,56 @@
+@import '../../../assets/styles/colors';
+
+.carousel {
+  width: 90%;
+  margin: 0 auto;
+}
+
+.carousel-container {
+  box-shadow: 2em 0 2em -4px rgba(34, 34, 34, 0.7), -2em 0 2em -4px rgba(34, 34, 34, 0.7);
+  overflow: hidden; /* Prevents overflow of child elements */
+}
+
+.carousel-item {
+  width: 100%; /* Ensure items take the full width of the container */
+}
+
+// carousel click on whole section acts as 'next'
+.carousel-item-overlay-next {
+  position: absolute;
+  z-index: 2; /* Ensures the overlay is above the carousel images */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+// button on each carousel item
+.carousel-item-button {
+  position: absolute;
+  z-index: 3; /* Ensures it appears above overlay for next image */
+  bottom: 1rem; 
+  right: 1rem;
+}
+
+.artist-info {
+  padding: 2rem;
+
+  .artist-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    p {
+      font-size: 1.2rem;
+      line-height: 1.6;
+    }
+  }
+}

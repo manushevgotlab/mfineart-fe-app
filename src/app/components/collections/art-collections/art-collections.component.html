@@ -1,0 +1,20 @@
+<section class="fade-in-section">
+  <section class="collections-header">
+    <h2>Collections</h2>
+  </section>
+  <section class="collections">
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+      <div *ngFor="let collection of artCollections" class="col d-flex zoom-in-animation">
+        <div class="collection-item ">
+          <div class="collection-item-image-container">
+            <button class="collection-item-image-button" routerLink="/collections/{{collection.id}}">
+              <img [src]="collection.thumbnail?.url" alt="{{ collection.name }}">
+            </button>
+          </div>
+          <h5 class="painting-item-title">{{ collection.name }}</h5>
+          <p class="painting-item-text">{{ collection.description }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>

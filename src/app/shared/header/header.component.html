@@ -1,0 +1,37 @@
+<header>
+    <nav class="  ">
+      <div class="header-logo">
+        <a routerLink="/home"  class="logo_text">Ivaylo Manushev</a>
+        <p class="logo_subtext">FINE ART</p>
+      </div>
+
+      <ul class="nav-items">
+        <li class="nav-item" routerLink="/home" routerLinkActive="active-nav-item"><a>Home</a></li>
+
+        <li class="nav-item dropdown" routerLinkActive="active-nav-item">
+          <button class="btn dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+            Collections
+          </button>
+          <ul class="dropdown-menu dropdown-menu-dark" >
+            <li *ngFor="let collection of artCollections">
+              <a class="dropdown-item" routerLink="/collections/{{collection.id}}">{{collection.name}}</a>
+            </li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" routerLink="/collections">View all</a></li>
+
+          </ul>
+        </li>
+
+
+        <li class="nav-item" routerLink="/events" routerLinkActive="active-nav-item"><a>Events</a></li>
+        <li class="nav-item" routerLink="/contact" routerLinkActive="active-nav-item"><a>Contact</a></li>
+        <li class="nav-item-language">
+          <button class="nav-item-language-button" 
+          [ngClass]="{ 'nav-item-language-button_active': (currentLanguage$ | async) === Language.BG }" (click)="setLanguage(Language.BG)">BG</button>
+          <p>|</p>
+          <button class="nav-item-language-button"
+          [ngClass]="{ 'nav-item-language-button_active': (currentLanguage$ | async) === Language.EN }" (click)="setLanguage(Language.EN)">EN</button>
+        </li>
+      </ul>
+    </nav>
+  </header>

@@ -1,0 +1,58 @@
+
+.events-header {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 2rem;
+  
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+  
+    p {
+      font-size: 1.2rem;
+      line-height: 1.6;
+    }
+  }
+  
+  .event-item {
+    overflow: hidden;
+    transition: transform 0.3s;
+    background-color: transparent;
+    border-radius: 0;
+  }
+  
+  .event-item-image-container {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+  
+  .event-item-image-container:hover {
+    filter: brightness(120%);
+  }
+  
+  .event-item-image-button {
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+  }
+  
+  .event-item-image-container button,
+  .event-item-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 0;
+  }
+  
+  .event-item-title {
+    font-size: 1.5em;
+  }

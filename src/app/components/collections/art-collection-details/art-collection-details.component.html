@@ -1,0 +1,31 @@
+<section class="fade-in-section" [ngClass]="selectedPainting !== undefined ? 'blurred-content' : '' ">
+    <section class="controls">
+        <a routerLink="/collections/"> <i class="fa-solid fa-chevron-left"></i> Collections</a>
+    </section>
+
+    <section class="collection-data">
+        <div class="collection-description">
+            <h2>{{artCollection?.name}}</h2>
+            <p>{{artCollection?.description}}</p>
+        </div>
+    </section>
+
+    <section class="paintings">
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+            <div *ngFor="let painting of paintings" class="col d-flex zoom-in-animation">
+                <div class="painting-item ">
+                    <div class="painting-item-image-container">
+                        <button class="painting-item-image-button" (click)="openImageViewer(painting)">
+                            <img [src]="painting.image?.url" alt="{{ painting.name }}">
+                        </button>
+                    </div>
+                    <h5 class="painting-item-title">{{ painting.name }}</h5>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</section>
+
+<app-image-viewer *ngIf="selectedPainting !== undefined" [painting]="selectedPainting"
+    (closeOverlay)="closeImageViewer()"></app-image-viewer>

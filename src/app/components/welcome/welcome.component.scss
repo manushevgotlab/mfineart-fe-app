@@ -1,0 +1,31 @@
+.welcome-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+  }
+
+.logo_text {
+    font-family: 'Lemon-Tuesday';
+    font-size: 4em;
+    letter-spacing: .4rem;
+}
+
+.logo_subtext {
+    font-size: 1.2em;
+    letter-spacing: .4rem;
+}
+
+.fade-in-section-longer {
+    opacity: 0;
+    animation: fadeIn 2s forwards;
+  
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+  }
+
+  

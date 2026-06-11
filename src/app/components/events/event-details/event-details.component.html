@@ -1,0 +1,28 @@
+<section class="fade-in-section" [ngClass]="selectedImage !== undefined ? 'blurred-content' : '' ">
+    <div class="controls">
+        <a routerLink="/events"> <i class="fa-solid fa-chevron-left"></i> Events</a>
+    </div>
+
+    <section class="event-data">
+        <div class="event-description">
+            <h2>{{event?.name}}</h2>
+            <p>{{event?.description}}</p>
+        </div>
+
+        <section class="event-gallery">
+            <h2>Gallery</h2>
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
+                <div *ngFor="let image of event?.images" class="col d-flex zoom-in-animation">
+                    <div class="event-image-container">
+                        <button class="event-image-button" (click)="openImageViewer(image)">
+                            <img [src]="image?.url" alt="{{ image.name }}">
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+</section>
+
+<app-image-viewer *ngIf="selectedImage !== undefined" [image]="selectedImage"
+    (closeOverlay)="closeImageViewer()"></app-image-viewer>

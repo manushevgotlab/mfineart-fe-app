@@ -1,0 +1,20 @@
+<section class="fade-in-section">
+    <div class="image-overlay" (click)="close()">
+        <img *ngIf="image !== undefined" [src]="image.url" alt="Enlarged view" (click)="$event.stopPropagation()"
+            class="painting-image" />
+        <img *ngIf="painting !== undefined" [src]="painting.image?.url" alt="Enlarged view"
+            (click)="$event.stopPropagation()" class="painting-image" />
+        <div *ngIf="painting !== undefined">
+            <h5 class="card-title">{{ painting.name }}</h5>
+            <p class="card-text">{{ painting.description }}</p>
+            <p class="card-text m-0">Material: {{ painting.material }}</p>
+            <p class="card-text m-0">Size: {{ painting.width }} x {{painting.height}}</p>
+            <p class="card-text m-0">Date: {{ painting.date }}</p>
+            <p class="card-text m-0">Status: {{ painting.availability }}</p>
+            <p class="card-text">Price: {{ painting.price }}</p>
+        </div>
+        <button (click)="close()">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+</section>

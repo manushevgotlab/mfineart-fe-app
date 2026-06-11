@@ -1,0 +1,20 @@
+<section class="fade-in-section">
+  <section class="events-header">
+    <h2>Events</h2>
+  </section>
+  <section class="events">
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+      <div *ngFor="let event of events" class="col d-flex zoom-in-animation">
+        <div class="event-item ">
+          <div class="event-item-image-container">
+            <button class="event-item-image-button" [routerLink]="['/events', event.id]">
+              <img [src]="event.images[0].url" alt="{{ event.name }}">
+            </button>
+          </div>
+          <h5 class="event-item-title">{{ event.name }}</h5>
+          <p class="event-item-text">{{ event.description }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>

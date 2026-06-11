@@ -1,0 +1,9 @@
+
+
+<app-header *ngIf="!isWelcomePage"></app-header>
+
+<div class="content-section" [style.margin-top]="isWelcomePage ? '0' : '2rem'">
+    <router-outlet />
+</div>
+
+<app-footer *ngIf="!isWelcomePage"></app-footer>

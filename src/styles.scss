@@ -1,0 +1,205 @@
+
+// Custom Theming for Angular Material
+// For more information: https://material.angular.io/guide/theming
+@use '@angular/material' as mat;
+// Plus imports for other components in your app.
+
+// Include the common styles for Angular Material. We include this here so that you only
+// have to load a single css file for Angular Material in your app.
+// Be sure that you only ever include this mixin once!
+@include mat.core();
+
+// Define the palettes for your theme using the Material Design palettes available in palette.scss
+// (imported above). For each palette, you can optionally specify a default, lighter, and darker
+// hue. Available color palettes: https://material.io/design/color/
+$mfineart-fe-primary: mat.define-palette(mat.$indigo-palette);
+$mfineart-fe-accent: mat.define-palette(mat.$pink-palette, A200, A100, A400);
+
+// The warn palette is optional (defaults to red).
+$mfineart-fe-warn: mat.define-palette(mat.$red-palette);
+
+// Create the theme object. A theme consists of configurations for individual
+// theming systems such as "color" or "typography".
+$mfineart-fe-theme: mat.define-light-theme((
+  color: (
+    primary: $mfineart-fe-primary,
+    accent: $mfineart-fe-accent,
+    warn: $mfineart-fe-warn,
+  ),
+  typography: mat.define-typography-config(),
+  density: 0
+));
+
+// Include theme styles for core and each component used in your app.
+// Alternatively, you can import and @include the theme mixins for each component
+// that you are using.
+@include mat.all-component-themes($mfineart-fe-theme);
+
+/* You can add global styles to this file, and also import other style files */
+
+@import "../node_modules/@fortawesome/fontawesome-free/css/all.css";
+@import 'assets/styles/colors';
+@import 'assets/styles/fonts';
+
+a {
+  font-size: 1.2em;
+    font-family: 'YsabeauSC-Light';
+    color: $primary-font-color;
+}
+
+p {
+  font-family: 'YsabeauSC-Light';
+  color: $primary-font-color;
+}
+
+h2, h5 {
+    font-family: 'YsabeauSC-Light';
+    color: $primary-font-color!important;
+}
+
+button {
+  // font-size: 1.2em;
+  font-family: 'YsabeauSC-Light';  
+} 
+
+.dropdown-toggle {
+  color: $primary-font-color;
+  font-family: 'YsabeauSC-Light';
+  font-size: 1.2em;
+}
+
+.dropdown-divider {
+  background: $primary-font-color;
+}
+
+body {
+        background-color: $primary-background-color;
+}
+html, body { 
+  height: 100%;
+  width: 100%;
+  min-width: fit-content; 
+}
+body { margin: 0; font-family: 'YsabeauSC-Light'; }
+
+// dark button
+.button-dark {
+  background-color: $primary-background-color-transparent;
+  color: $primary-font-color;
+  filter: drop-shadow(16px 16px 20px rgba(34, 34, 34, 0.7));
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+// light button
+.button-light {
+  background-color: $primary-background-color-transparent;
+  color: $primary-font-color;
+  filter: drop-shadow(16px 16px 20px rgba(34, 34, 34, 0.7));
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+
+  filter: invert(1);
+}
+
+.button-silver {
+  background-color: #333;
+  color: $primary-font-color;
+  filter: drop-shadow(16px 16px 20px rgba(34, 34, 34, 0.7));
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+
+}
+
+//transparent button
+.button-transparent-light {
+  background: none;
+  border: none;
+  color: $primary-font-color;
+}
+
+.button-transparent-dark {
+  background: none;
+  border: none;
+  filter: invert(1);
+}
+
+// button animation on hover
+.button-hover-shine-animation {
+  background-repeat: no-repeat;
+  background-position: -120px -120px, 0 0;
+  
+  background-image: -webkit-linear-gradient(
+    top left,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0.2) 37%,
+    rgba(255, 255, 255, 0.8) 45%,
+    rgba(255, 255, 255, 0.0) 50%
+  );
+  background-image: -moz-linear-gradient(
+    0 0,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0.2) 37%,
+    rgba(255, 255, 255, 0.8) 45%,
+    rgba(255, 255, 255, 0.0) 50%
+  );    
+  background-image: -o-linear-gradient(
+    0 0,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0.2) 37%,
+    rgba(255, 255, 255, 0.8) 45%,
+    rgba(255, 255, 255, 0.0) 50%
+  );
+  background-image: linear-gradient(
+    0 0,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0.2) 37%,
+    rgba(255, 255, 255, 0.8) 45%,
+    rgba(255, 255, 255, 0.0) 50%
+  );
+  
+  -moz-background-size: 250% 250%, 100% 100%;
+       background-size: 250% 250%, 100% 100%;
+  
+  -webkit-transition: background-position 0s ease;
+     -moz-transition: background-position 0s ease;       
+       -o-transition: background-position 0s ease;
+          transition: background-position 0s ease;
+}
+
+.button-hover-shine-animation:hover {
+  background-position: 0 0, 0 0;
+  opacity: 0.8;
+  
+  -webkit-transition-duration: 0.5s;
+     -moz-transition-duration: 0.5s;
+          transition-duration: 0.5s;
+}
+
+// fade-in section upon loading
+.fade-in-section {
+  opacity: 0;
+  animation: fadeIn 1s forwards; /* Adjust duration as needed */
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+// zoom-in animation on hover
+.zoom-in-animation {
+  transition: transform 0.3s ease;
+}
+
+.zoom-in-animation:hover {
+  transform: scale(1.1);
+  z-index: 1000;
+}
